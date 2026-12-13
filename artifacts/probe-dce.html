@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>dmem0 ioctl + dce ctx probe</title>
+<body style="background:#111;color:#0f0;font:15px monospace">
+<h3>p18 /dev/dmem0 ioctl + p15 /dev/dce ctx</h3>
+<p><a href="launch.html?log=1&sync=1&afterglow=fuzz&case=dmem-ioctl&v=45">RUN dmem-ioctl (bad / q2 / q15 / q17, buffers a cero)</a></p>
+<p><a href="launch.html?log=1&sync=1&afterglow=fuzz&case=dce-ctx&v=45">RUN dce-ctx (create / dup / query / destroy, id 0x10)</a></p>
+<p>Una carga pesada por proceso: reinicia el navegador entre las dos. dce-ctx puede tardar ~1 s por create (timeout de 100 ticks); cada paso se loguea antes de dispararse. 0x80188008 no se dispara.</p>
+</body>
